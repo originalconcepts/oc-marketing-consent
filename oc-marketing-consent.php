@@ -36,6 +36,18 @@ add_filter( 'ocmc_default', function ( $default, $name ) {
 	if ( 'dcc_terms_enabled' === $name ) {
 		return false;
 	}
+	// טקסטים: באתר בעברית — הנוסח העברי של התבנית (אין קובץ תרגום לתוסף)
+	if ( 0 === strpos( determine_locale(), 'he' ) ) {
+		$he = array(
+			'dcc_marketing_text' => 'אני מאשר/ת לקבל עדכונים על ההזמנה שלי ופרסומים שיווקיים מהאתר, אוכל להסיר את עצמי בכל שלב.',
+			'dcc_terms_text'     => 'אני מסכימ/ה ל{terms} ול{privacy} של האתר',
+			'dcc_terms_label'    => 'תנאי השימוש',
+			'dcc_privacy_label'  => 'מדיניות הפרטיות',
+		);
+		if ( isset( $he[ $name ] ) ) {
+			return $he[ $name ];
+		}
+	}
 	return $default;
 }, 5, 2 );
 
