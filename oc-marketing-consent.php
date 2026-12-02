@@ -2,7 +2,7 @@
 /**
  * Plugin Name: OC Marketing Consent
  * Description: הסכמה לדיוור לפי ערוץ (מייל / SMS) לאתרים שאינם על תבנית Deliz: צ׳ק-בוקס בקופה, טוגל לכל ערוץ באזור האישי, יומן (זמן, ערוץ, מקור, IP, דפדפן), עמודה וסינון בהזמנות ובמשתמשים. אותם נתונים כמו בתבנית Deliz — תוסף Giorgio קורא ומעדכן אותם (סנכרון דו-כיווני), ובאתרי Flashy ההסרה מסונכרנת גם מול Flashy.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Original Concepts
  * Requires Plugins: woocommerce
  * Text Domain: oc-marketing-consent
@@ -14,8 +14,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OCMC_VERSION', '1.0.0' );
+define( 'OCMC_VERSION', '1.1.0' );
 define( 'OCMC_FILE', __FILE__ );
+
+// עדכון אוטומטי מ-GitHub — לפני השומר של Deliz, כדי שגם אתר שעבר לתבנית יקבל גרסאות
+require_once __DIR__ . '/includes/updater.php';
 
 /*
  * תבנית Deliz כבר מכילה את המודול (inc/theme-checkout-consent.php, אותן פונקציות dcc_*).
